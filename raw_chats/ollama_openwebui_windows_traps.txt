@@ -1,0 +1,64 @@
+======================================================================
+PERSONLIG AI-DAGBOK & LÄRDOMAR: OLLAMA, OPEN WEBUI OCH WINDOWS-FÄLLOR
+
+Sökord du kan använda i detta dokument framöver:
+Om du trycker på Ctrl + F i ditt textdokument kan du söka efter:SafeSurf eller winget – när nätverket blockerar dig.
+UnauthorizedAccess – när PowerShell blockerar dina skript.
+Start- och stoppschema – när du glömt bort hur du drar igång AI:n efter en omstart.
+======================================================================
+
+----------------------------------------------------------------------
+1. WINDOWS- OCH NÄTVERKSHINDER (FELSÖKNINGSREGISTRET)
+----------------------------------------------------------------------
+
+🚨 PROBLEM: "The term 'ollama' is not recognized..."
+• Orsak: Terminalen startades innan Windows hann uppdatera systemets söklista (PATH) efter installationen.
+• Lösning: Stäng ner och öppna en Helt Ny terminal i VS Code för att ladda om PATH. Alternativt, tvinga igång det direkt via applikationsmappen:
+  cd $env:LOCALAPPDATA\Programs\Ollama
+  ./ollama run llama3
+
+🚨 PROBLEM: SafeSurf / GlobalConnect blockerar nedladdningar (SSL/TLS-fel)
+• Orsak: Routerns/nätverkets filter bryter SSL-krypteringen för att den flaggar externa resurser som osäkra. Det blockerar både webbläsare och vanliga PowerShell-skript (irm).
+• Lösning: Gå runt filtret genom att använda Microsofts inbyggda, betrodda pakethanterare:
+  winget install Ollama.Ollama
+  (Trafiken går då via Microsofts säkra servrar som filtret redan litar på).
+
+🚨 PROBLEM: PowerShell Script Execution Disabled (UnauthorizedAccess)
+• Orsak: Windows blockerar exekvering av externa skript (.ps1) av säkerhetsskäl. Det hindrar aktivering av virtuella Python-miljöer.
+• Lösning: Tillåt tillfälligt skript exklusivt för det specifika terminalfönster du har öppet just nu:
+  Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+
+🚨 PROBLEM: "No module named open_webui" / Avbruten installation (Ctrl + C)
+• Orsak: Om installationen avbryts i förtid blir Python-paketet korrupt. Det hittas i miljön men saknar sina startfiler.
+• Lösning: Tvinga fram en komplett ominstallation och reparation utan att avbryta processen:
+  pip install --force-reinstall open-webui
+
+🚨 PROBLEM: Windows-brandväggen varnar vid start
+• Orsak: Open WebUI agerar som en lokal webbserver och öppnar port 8080. Python laddar även ner symlinks/hjälpkomponenter från Hugging Face.
+• Lösning: Godkänn enbart för "Privata nätverk". Det säkrar att din AI bara pratar lokalt med din egen webbläsare och inte exponeras mot offentliga nätverk.
+
+----------------------------------------------------------------------
+2. TERMINAL- OCH PYTHON-TRICK I WINDOWS
+----------------------------------------------------------------------
+• Python-kommandon: Om terminalen inte hittar ordet "python", använd "py". Det pekar på Windows Python Launcher som automatiskt hittar senaste versionen (t.ex. 'py -m venv .venv').
+• Tecknet backtick (`): Skrivs på svenskt tangentbord genom att hålla in [Shift] + [knappen till höger om frågetecknet] och sedan trycka på [Mellanslag].
+• Hängd terminal: Om en terminal låser sig eller döljer markören, tryck [Ctrl + C] för att tvinga fram en nollställning och få tillbaka kommandoraden.
+• Lokala adresser: Om "localhost" bråkar på grund av routerns DNS-inställningar, använd alltid det direkta IP-numret 127.0.0.1 (t.ex. http://127.0.0.1:8080).
+
+----------------------------------------------------------------------
+3. PROJEKTSTRUKTUR PÅ GITHUB (BEST PRACTICE)
+----------------------------------------------------------------------
+• Paraplymappar: Undvik att öppna en stor samlingsmapp (t.ex. "GITHUB") i VS Code om den innehåller flera olika projekt. Det blandar ihop miljöer (.venv) och README-filer.
+• Guldregeln: Ett projekt = En unik mapp = En README.md. 
+• Hantering: Använd alltid 'File > Open Folder' i VS Code och öppna den specifika projektmappen (t.ex. 'chat_archive') innan du publicerar till GitHub. Då blir filen 'README.md' automatiskt projektets snygga startsida.
+
+----------------------------------------------------------------------
+4. DAGLIGT START- OCH STOPPSCHEMA
+----------------------------------------------------------------------
+När datorn startas om och du vill köra igång din lokala AI igen:
+1. Se till att Ollama-laman körs i Windows aktivitetsfält (vid klockan).
+2. Öppna din specifika projektmapp i VS Code.
+3. Öppna terminalen och kör följande två kommandon:
+   .\.venv\Scripts\Activate.ps1
+   .\.venv\Scripts\open-webui serve
+4. Öppna Firefox och surfa till: http://127.0.0.1:8080

@@ -1,0 +1,34 @@
+
+
+Spara denna fusklapp till nästa gång du startar datorn 📝När du stänger VS Code eller stänger av datorn kommer AI-servern att stängas av. Nästa gång du vill chatta behöver du inte installera någonting alls. Du gör bara följande tre enkla steg:
+
+Kontrollera att det lilla Ollama-lamadjuret körs nere vid klockan i Windows.Öppna din projektmapp i VS Code och öppna terminalen (Ctrl + ö).Klistra in dessa två rader (en i taget) för att starta gränssnittet:(i powershell, i VS Code)
+
+.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1; .\.venv\Scripts\open-webui serve
+
+(Sedan är det bara att öppna Firefox på http://localhost:8080 igen).Luta dig tillbaka nu och njut av att testa din helt egna lokala AI! 
+
+Du har verkligen förtjänat det efter det här passet.Säg till om du har lyckats logga in och om Llama 3 svarar dig som den ska. När du känner dig redo i framtiden kan vi kika på hur du laddar ner fler spännande modeller (som Mistral eller bildgenerering), eller hur vi kopplar på agenter! Svara bara när du har pustat ut ordentligt. 😊AI-svar kan innehålla fel. Läs mer
+
+**************
+
+Det korta svaret är att du betalar med din egen hårdvara och din egen elräkning, istället för att betala ett företag som OpenAI eller Microsoft för att de ska köra modellerna på sina superdatorer.
+
+Här är de tre viktigaste anledningarna till att det är helt gratis:
+
+## 1. Modellen är "Öppen källkod" (Open Source)
+Företaget Meta (som äger Facebook) har lagt ner miljarder på att träna upp Llama 3. Men istället för att låsa in den bakom en betalvägg valde de att släppa själva "hjärnan" (modellfilerna) helt fri till världen. De gör detta för att miljontals utvecklare ska hjälpa till att förbättra tekniken, vilket i slutändan hjälper Meta att konkurrera med Google och OpenAI.
+
+## 2. Du har redan köpt "motorn"
+När du chattar med ChatGPT skickas din text till Enorma serverhallar i USA med tusentals sammankopplade grafikkort. Det är driften av dessa som kostar pengar.
+I ditt fall är det din Intel i9-processor och ditt NVIDIA RTX 2070 som gör allt det tunga beräkningsarbetet [1.1]. Du har ju redan betalat för din dator, så ingen annan behöver ta betalt av dig för att göra beräkningarna.
+
+## 3. Programmen utvecklas av volontärer
+Verktygen du installerade idag (Ollama och Open WebUI) är skapade av communities med utvecklare över hela världen som delar med sig av sin kod gratis. Det finns inga vinstdrivande mellanhänder som ska ha licensavgifter.
+
+## Finns det någon dold kostnad? 💸
+Det enda som kostar är den el din dator drar när ditt grafikkort jobbar på högvarv för att generera svar, samt det hårddiskutrymme (ca 5 GB) som Llama 3 tar upp. Men det är småpotatis jämfört med en månadsprenumeration på ChatGPT Plus!
+
+Har du hunnit ställa din första fråga till Llama 3 i Open WebUI än, och svarar den så snabbt som du hoppades på ditt RTX 2070-kort [1.1]?
+
